@@ -3,6 +3,9 @@ button[title="Effettua l'upgrade a Premium"],
 div[data-testid="test-ref-div"],
 a[href="/download"],
 a[href="https://www.spotify.com/premium/"],
-a[href="https://www.spotify.com/premium/?ref=web_loggedin_upgrade_menu"] {
+a[href="https://www.spotify.com/premium/?ref=web_loggedin_upgrade_menu"],
+[data-testid="embedded-ad"],
+[data-testid="home-ad-card"],
+[data-testid="billboard-ad"] {
     display: none !important;
 }

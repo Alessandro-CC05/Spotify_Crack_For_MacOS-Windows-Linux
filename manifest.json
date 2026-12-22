@@ -1,12 +1,35 @@
 {
    "manifest_version": 3,
    "name": "Assume We Premium",
-   "version": "1.0",
+   "version": "1.5",
    "description": "Spotify Ads Skipper. Just assume we are on Premium. + Lyrics back by maalos",
+   "minimum_chrome_version": "111",
    "icons": {
       "128": "img/icon.png"
    },
+   "background": {
+      "service_worker": "js/background.js"
+   },
    "content_scripts": [
+      {
+         "matches": [
+            "https://open.spotify.com/*"
+         ],
+         "js": [
+            "js/adblock-main.js"
+         ],
+         "run_at": "document_start",
+         "world": "MAIN"
+      },
+      {
+         "matches": [
+            "https://open.spotify.com/*"
+         ],
+         "js": [
+            "js/ad-mute.js"
+         ],
+         "run_at": "document_start"
+      },
       {
          "matches": [
             "https://open.spotify.com/*"
@@ -25,7 +48,10 @@
       "https://*.googlesyndication.com/*",
       "*://audio-akp-quic-spotify-com.akamaized.net/*",
       "*://gae-spclient.spotify.com/*",
-      "*://*.audio-fa.scdn.co/*"
+      "*://*.audio-fa.scdn.co/*",
+      "*://creativeservice-production.scdn.co/*",
+      "*://*.2mdn.net/*",
+      "*://*.amillionads.com/*"
    ],
    "permissions": [
       "declarativeNetRequest"
@@ -38,5 +64,15 @@
             "path": "rules.json"
          }
       ]
-   }
+   },
+   "web_accessible_resources": [
+      {
+         "resources": [
+            "audio/silence.wav"
+         ],
+         "matches": [
+            "https://open.spotify.com/*"
+         ]
+      }
+   ]
 }
